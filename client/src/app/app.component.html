@@ -1,0 +1,29 @@
+<div class="shell">
+  <nav class="nav" [class.authed]="auth.isLoggedIn()">
+    @if (auth.isLoggedIn()) {
+      <a routerLink="/dashboard" class="brand">{{ title }}</a>
+    } @else {
+      <span class="brand static">{{ title }}</span>
+    }
+
+    @if (auth.isLoggedIn() && auth.user(); as u) {
+      <div class="nav-right">
+        <div class="links">
+          <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+          <a routerLink="/upload" routerLinkActive="active">Upload</a>
+          <a routerLink="/compare" routerLinkActive="active">Compare</a>
+        </div>
+        <div class="user">
+          <span class="email" [title]="u.email">{{ u.name || u.email }}</span>
+          <button type="button" class="btn secondary" (click)="logout()">Sign out</button>
+        </div>
+      </div>
+    }
+  </nav>
+  <main class="main">
+    <router-outlet />
+  </main>
+  <footer class="foot">
+    <span>MEAN prototype · Upload → Transcribe → Analyze → Visualize</span>
+  </footer>
+</div>

@@ -1,0 +1,191 @@
+I want to make whole project using the technologies like MongoDB, Nodejs, AngularJS and ExpressJs (MEAN).
+
+What i need to build ?
+A working prototype of an AI-powered Call Intelligence Platform that analyzes sales call recordings and generates structured, actionable insights about agent performance, sentiment, and conversation quality.
+
+Teams receive sample call recordings and questionnaires simulating real sales conversations to use as the foundation for their prototype.
+
+The Problem We need to Solve,
+Sales teams conduct hundreds of customer calls every week — yet most organizations have little to no visibility into how those conversations actually unfold. Critical questions go unanswered:
+
+1) Discovery Quality
+Did the sales representative ask the right discovery questions to understand the customer's needs?
+
+2) Talk Time Balance
+How much time did the customer vs. the agent actually speak? Was the agent listening or dominating?
+
+3) Customer Sentiment
+Was the customer satisfied, frustrated, or disengaged throughout the conversation?
+
+4) Follow-Up Clarity
+What commitments, next steps, or action items were discussed and agreed upon during the call?
+
+Main Objectives are below:
+
+1) Transcribe Call Recordings
+Convert raw audio files into accurate, readable transcripts ready for AI analysis.
+
+2) Analyze Conversation Quality
+Evaluate how well the conversation flowed, including pacing, structure, and engagement.
+
+3) Evaluate Agent Performance
+Score the sales representative across multiple behavioral and professional dimensions.
+
+4) Identify Sentiment & Patterns
+Detect emotional tone, behavioral signals, and notable conversation shifts throughout the call.
+
+5) Extract Action Items
+Surface key discussion points, commitments, and follow-up tasks directly from the conversation.
+
+Application Workflow: Attach the screenshot.
+
+Required Features: Main Dashboard:
+The Main Dashboard provides a high-level overview of all analyzed calls, enabling managers to quickly assess team performance and call trends at a glance.
+
+1) Total Calls Processed
+Running count of all recordings analyzed by the system.
+
+2) Sentiment Split
+Breakdown of positive vs. negative vs. neutral calls across all recordings.
+
+3) Average Call Score
+Mean quality score across all processed calls, scored 0–10.
+
+4) Avg. Call Duration
+Average length of calls to benchmark engagement time.
+
+5) Top Keywords
+Most frequently discussed topics across the entire call library.
+
+6) Action Items Total
+Aggregate count of follow-up tasks and commitments identified across all calls.
+
+You can also adds the other features as per your knowledge, which are useful for teams.
+
+Individual Call Dashboard:
+Each call receives its own dedicated analysis page with granular detail to help teams understand exactly what happened during the conversation.
+
+1) Call Summary
+AI-generated summary covering the purpose, main topics, and outcome of the call.
+
+2) Call Sentiment
+Classified as Positive, Neutral, or Negative based on tone and language analysis.
+
+3) Recording Player
+Play original audio alongside a synchronized transcript view for review.
+
+4) Talk Time Analysis
+The system estimates speaking distribution between agent and customer — a key indicator of whether the agent is listening effectively or over-talking. 
+
+Metric - Example: (Show as a table form)
+Agent Talk Time - 60%
+Customer Talk Time - 40%
+
+5) Overall Call Score
+Numeric score from 0–10 based on customer sentiment, agent behavior, and professional communication quality.
+
+Individual Call Dashboard : Agent Sentiment & Performance Scoring:
+The system evaluates the sales representative's behavior across five core performance dimensions, each scored from 1–10. This gives managers a structured, objective view of rep quality.
+
+1) Communication Clarity
+Was the agent clear, concise, and easy to understand throughout the call?
+
+2) Politeness
+Was the tone consistently respectful, empathetic, and professional?
+
+3) Business Knowledge
+Did the agent demonstrate strong product and industry knowledge when answering questions?
+
+4) Problem Handling
+Did the agent handle objections calmly, logically, and constructively?
+
+5) Listening Ability
+Did the agent give the customer adequate space and opportunity to speak?
+
+Individual Call Dashboard : Business Questionnaire & Keyword Analysis: (More details added in 2nd screenshot)
+
+1) Business Questionnaire Coverage
+A predefined list of common sales discovery questions is provided. The system identifies which questions were asked and how many were covered during the call — helping evaluate discovery thoroughness.
+
+2) Top Keywords Discussed
+The system extracts and surfaces the most frequently discussed topics from the transcript — helping identify conversation focus areas and coaching opportunities.
+
+Individual Call Dashboard : Follow-Up Actions & AI-Generated Notes:
+
+1) Follow-Up Action Items
+The system detects commitments and next steps mentioned during the call and surfaces them as structured action items — ensuring nothing falls through the cracks.
+-> Send updated quote to customer
+-> Share design options and catalog
+-> Schedule design consultation
+-> Review competitor quote provided by customer
+
+2) Positive Observations
+-> Agent remained calm and professional during customer frustration
+-> Product features were explained clearly and confidently
+-> Empathy was demonstrated when addressing customer concerns
+
+3) Negative Observations
+-> Pricing explanation was unclear and caused confusion
+-> Agent became slightly defensive toward the end of the call
+-> Several key discovery questions were not asked
+
+Make A fully functional application demonstrating the complete call analysis workflow — from upload to dashboard output.
+
+You can add the other more useful feature as well in app, as per your knowledge and learning.
+
+EG:
+-> Confidence scores
+-> Evidence-based insights (quote snippets)
+-> Weighted scoring logic
+
+Advanced Features (Differentiators)
+These will significantly elevate your prototype:
+
+🔹 Real-Time Analysis (Future Ready)
+Live call streaming insights
+
+🔹 Coaching Suggestions
+“Next best action” for agents
+
+🔹 Alert System
+Flag:
+-> Negative sentiment spikes
+-> Poor call quality
+
+🔹 Search & Filter
+Search calls by:
+-> Keywords
+-> Sentiment
+-> Agent
+
+🔹 Multi-Call Comparison
+Compare agent performance
+
+Technical Architecture (MEAN Stack)
+Backend (Node.js + Express)
+1) REST APIs: Make optimised and user friendly.
+Services:
+-> Transcription Service (Whisper / external API)
+-> AI Analysis Service (LLM using structured prompt)
+Queue system (optional for scalability)
+
+Database (MongoDB)
+
+Frontend (Angular)
+
+Critical Implementation Notes:
+-> Ensure idempotent processing (avoid duplicate analysis)
+-> Handle large audio files efficiently
+-> Use async processing (queues/workers)
+-> Maintain audit logs for analysis outputs
+
+Final Output Expectation:
+A fully functional prototype that demonstrates:
+✔ Upload → Transcribe → Analyze → Visualize
+✔ End-to-end AI pipeline
+✔ Business-relevant insights
+✔ Scalable architecture foundation
+
+On dashboard add some graphs like piechart, heatmap, etc as per the data.
+Improve UI and make it user friendly add some CSS.
+Add login/create functionality.

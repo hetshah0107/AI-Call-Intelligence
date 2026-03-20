@@ -1,0 +1,57 @@
+.compare-page h1 {
+  margin: 0.65rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.5vw, 1.75rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.compare-page .lede {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.compare-page table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.compare-page th,
+.compare-page td {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.compare-page th {
+  background: rgba(0, 0, 0, 0.28);
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.compare-page tbody tr:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.compare-page tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.compare-page .err {
+  color: var(--danger);
+}
+
+.compare-page table a {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.compare-page table a:hover {
+  text-decoration: underline;
+}

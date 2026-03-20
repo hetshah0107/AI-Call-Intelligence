@@ -1,0 +1,76 @@
+.upload-page .page-intro {
+  margin-bottom: 1.5rem;
+}
+
+.upload-page h1 {
+  margin: 0.65rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 1.85rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.upload-page .lede {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  max-width: 36rem;
+}
+
+.form-card {
+  padding: 1.5rem 1.6rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.field {
+  margin-bottom: 1.15rem;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+
+.file-control {
+  padding: 0.35rem 0;
+  border-radius: var(--radius-sm);
+  border: 1px dashed rgba(139, 153, 173, 0.35);
+  background: rgba(18, 25, 34, 0.65);
+  padding-inline: 0.65rem;
+}
+
+.file-control input[type='file'] {
+  padding: 0.5rem 0;
+}
+
+.file-picked {
+  margin: 0.55rem 0 0;
+  font-size: 0.86rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.file-picked .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--positive);
+  flex-shrink: 0;
+}
+
+.btn-submit {
+  margin-top: 0.35rem;
+  width: 100%;
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}

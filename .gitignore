@@ -1,0 +1,12 @@
+node_modules/
+dist/
+uploads/
+.env
+server/.env
+*.log
+.DS_Store
+client/.angular/
+
+# Local / accidental artifacts
+#script#
+cursor-sandbox-apparmor.rpm

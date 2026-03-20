@@ -1,0 +1,51 @@
+<div class="auth-page">
+  <div class="auth-card card-elevated">
+    <h1>Create account</h1>
+    <p class="lede">Start analyzing calls with your own secure workspace.</p>
+
+    <form (ngSubmit)="submit()" class="form">
+      <label for="name">Name <span class="opt">(optional)</span></label>
+      <input id="name" name="name" type="text" autocomplete="name" [(ngModel)]="name" />
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" [(ngModel)]="email" required />
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="new-password"
+        [(ngModel)]="password"
+        required
+      />
+
+      <label for="password2">Confirm password</label>
+      <input
+        id="password2"
+        name="password2"
+        type="password"
+        autocomplete="new-password"
+        [(ngModel)]="password2"
+        required
+      />
+
+      @if (err) {
+        <p class="err">{{ err }}</p>
+      }
+
+      <button
+        type="submit"
+        class="btn primary full"
+        [disabled]="busy || !email || !password || !password2"
+      >
+        {{ busy ? 'Creating account…' : 'Create account' }}
+      </button>
+    </form>
+
+    <p class="footer">
+      Already have an account?
+      <a routerLink="/login">Sign in</a>
+    </p>
+  </div>
+</div>

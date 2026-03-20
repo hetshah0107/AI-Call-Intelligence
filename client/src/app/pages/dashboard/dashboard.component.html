@@ -1,0 +1,180 @@
+<div class="page-wide dashboard-page">
+  <header class="head">
+    <div>
+      <h1>Call Intelligence</h1>
+      <p class="sub">Main dashboard — team performance and call trends</p>
+    </div>
+    <a routerLink="/upload" class="btn primary">Upload call</a>
+  </header>
+
+  @if (loading) {
+    <p class="muted">Loading…</p>
+  }
+  @if (err) {
+    <p class="err">{{ err }}</p>
+  }
+
+  @if (summary && !loading) {
+    <section class="grid metrics">
+      <article class="card">
+        <h3>Total calls processed</h3>
+        <p class="big">{{ summary.totalCallsProcessed }}</p>
+      </article>
+      <article class="card">
+        <h3>Sentiment split</h3>
+        <div class="split">
+          <span class="pos">+ {{ summary.sentimentSplit.positive }} ({{ sentimentPct('positive') }}%)</span>
+          <span class="neu">○ {{ summary.sentimentSplit.neutral }} ({{ sentimentPct('neutral') }}%)</span>
+          <span class="neg">− {{ summary.sentimentSplit.negative }} ({{ sentimentPct('negative') }}%)</span>
+        </div>
+      </article>
+      <article class="card">
+        <h3>Average call score</h3>
+        <p class="big">{{ summary.avgCallScore }} <span class="unit">/ 10</span></p>
+      </article>
+      <article class="card">
+        <h3>Avg. call duration</h3>
+        <p class="big">{{ formatDur(summary.avgCallDurationSec) }}</p>
+      </article>
+      <article class="card">
+        <h3>Action items total</h3>
+        <p class="big">{{ summary.actionItemsTotal }}</p>
+      </article>
+      <article class="card wide">
+        <h3>Top keywords (library)</h3>
+        <div class="tags">
+          @for (k of summary.topKeywords; track k.label) {
+            <span class="tag">{{ k.label }} <em>{{ k.weight }}</em></span>
+          }
+          @empty {
+            <span class="muted">No keywords yet</span>
+          }
+        </div>
+      </article>
+    </section>
+
+    <section class="charts-section" aria-label="Dashboard charts">
+      <h2 class="charts-heading">Visual analytics</h2>
+      <div class="charts-grid">
+        <article class="card chart-card">
+          <h3>Sentiment mix</h3>
+          <p class="chart-sub muted">Share of completed calls by tone</p>
+          <div class="chart-canvas-wrap">
+            @if (sentimentChartHasData()) {
+              <canvas id="dash-chart-sentiment" height="220"></canvas>
+            } @else {
+              <p class="muted chart-empty">No sentiment data yet</p>
+            }
+          </div>
+        </article>
+        <article class="card chart-card">
+          <h3>Top keywords</h3>
+          <p class="chart-sub muted">Weighted mentions across calls</p>
+          <div class="chart-canvas-wrap chart-canvas-tall">
+            @if (summary.topKeywords.length) {
+              <canvas id="dash-chart-keywords" height="280"></canvas>
+            } @else {
+              <p class="muted chart-empty">No keywords yet</p>
+            }
+          </div>
+        </article>
+        <article class="card chart-card">
+          <h3>Quality score distribution</h3>
+          <p class="chart-sub muted">Completed calls in list (filtered sample)</p>
+          <div class="chart-canvas-wrap">
+            @if (hasScoreDistribution()) {
+              <canvas id="dash-chart-scores" height="220"></canvas>
+            } @else {
+              <p class="muted chart-empty">No scored calls in this sample</p>
+            }
+          </div>
+        </article>
+        <article class="card chart-card chart-card-wide">
+          <h3>Upload activity heatmap</h3>
+          <p class="chart-sub muted">When calls were added (local time) · darker = more calls</p>
+          <div class="heatmap-wrap">
+            <div class="heatmap-head">
+              <span class="hm-corner"></span>
+              @for (h of heatmapHours; track h) {
+                <span class="hm-hour">{{ h }}</span>
+              }
+            </div>
+            @for (row of heatmapGrid; track $index; let di = $index) {
+              <div class="heatmap-row">
+                <span class="hm-day">{{ weekdayLabels[di] }}</span>
+                @for (cell of row; track $index; let hi = $index) {
+                  <span
+                    class="hm-cell"
+                    [style.opacity]="heatmapCellOpacity(cell)"
+                    [title]="weekdayLabels[di] + ' ' + hi + ':00 — ' + cell + ' call(s)'"
+                  ></span>
+                }
+              </div>
+            }
+            @if (!calls.length) {
+              <p class="muted chart-empty hm-foot">Upload calls to see activity patterns</p>
+            }
+          </div>
+        </article>
+      </div>
+    </section>
+  }
+
+  <section class="card panel">
+    <div class="panel-head">
+      <h2>Recent calls</h2>
+      <button type="button" class="btn secondary" [disabled]="selected.size < 2" (click)="compareSelected()">
+        Compare selected ({{ selected.size }})
+      </button>
+      <div class="filters">
+        <input [(ngModel)]="q" placeholder="Search transcript, summary, agent…" (keyup.enter)="applyFilters()" />
+        <select [(ngModel)]="sentiment" (change)="applyFilters()">
+          <option value="">All sentiments</option>
+          <option value="positive">Positive</option>
+          <option value="neutral">Neutral</option>
+          <option value="negative">Negative</option>
+        </select>
+        <input [(ngModel)]="agent" placeholder="Agent name" (keyup.enter)="applyFilters()" />
+        <button type="button" class="btn" (click)="applyFilters()">Apply</button>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th class="narrow"></th>
+          <th>File</th>
+          <th>Agent</th>
+          <th>Status</th>
+          <th>Sentiment</th>
+          <th>Score</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of calls; track c._id) {
+          <tr>
+            <td class="narrow">
+              <input
+                type="checkbox"
+                [checked]="selected.has(c._id)"
+                (change)="toggle(c._id, $any($event.target).checked)"
+                [disabled]="c.status !== 'completed'"
+              />
+            </td>
+            <td>{{ c.originalName }}</td>
+            <td>{{ c.agentName }}</td>
+            <td><span class="pill st-{{ c.status }}">{{ c.status }}</span></td>
+            <td>{{ c.analysis?.sentiment || '—' }}</td>
+            <td>{{ c.analysis?.overallCallScore ?? '—' }}</td>
+            <td><a [routerLink]="['/calls', c._id]">Open</a></td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7" class="muted">No calls yet. Upload a recording to start.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <p class="muted small">Total matching: {{ total }}</p>
+  </section>
+</div>

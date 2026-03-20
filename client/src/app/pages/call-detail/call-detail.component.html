@@ -1,0 +1,214 @@
+<div class="page-wide call-detail-page" *ngIf="call as c">
+  <a routerLink="/dashboard" class="link-back">← Dashboard</a>
+
+  <header class="head">
+    <div>
+      <h1>Individual call dashboard</h1>
+      <p class="sub">{{ c.originalName }} · {{ c.agentName }}</p>
+    </div>
+    <span class="pill st-{{ c.status }}">{{ c.status }}</span>
+  </header>
+
+  @if (c.status === 'failed') {
+    <div class="failed-panel card block">
+      <p class="err">{{ c.errorMessage }}</p>
+      <p class="muted small">
+        <strong>401 / API key:</strong> set <code>OPENAI_API_KEY</code> in <code>server/.env</code> and restart the API.
+        <strong>“Connection error”:</strong> this machine cannot reach OpenAI (firewall, VPN, proxy, or offline). From the
+        server host run <code>curl -I https://api.openai.com</code> to verify.
+      </p>
+      <button type="button" class="btn primary" [disabled]="retryBusy" (click)="retry()">
+        {{ retryBusy ? 'Re-queuing…' : 'Retry processing' }}
+      </button>
+    </div>
+  }
+
+  @if (c.status === 'pending' || c.status === 'transcribing' || c.status === 'analyzing') {
+    <p class="banner">Processing pipeline: upload → transcribe → AI analyze → insights. This page refreshes automatically.</p>
+  }
+
+  @if (c.status === 'completed' && c.analysis) {
+    <section class="card block">
+      <h2>Call summary</h2>
+      <p>{{ c.analysis.summary }}</p>
+      <div class="row">
+        <div>
+          <span class="label">Sentiment</span>
+          <strong [class]="'sent-' + c.analysis.sentiment">{{ c.analysis.sentiment }}</strong>
+          <span class="muted small"> (confidence {{ (c.analysis.sentimentConfidence * 100) | number : '1.0-0' }}%)</span>
+        </div>
+        <div>
+          <span class="label">Overall call score</span>
+          <strong class="score">{{ c.analysis.overallCallScore }}</strong><span class="muted"> / 10</span>
+        </div>
+      </div>
+      @if (c.analysis.scoringRationale) {
+        <p class="rationale muted">{{ c.analysis.scoringRationale }}</p>
+      }
+    </section>
+
+    <section class="grid two">
+      <div class="card block">
+        <h2>Recording & transcript</h2>
+        @if (safeAudio) {
+          <audio controls [src]="safeAudio"></audio>
+        } @else if (c.status === 'completed') {
+          <p class="muted small">Loading audio…</p>
+        }
+        <pre class="transcript">{{ c.transcript }}</pre>
+      </div>
+      <div class="card block">
+        <h2>Talk time analysis</h2>
+        <p class="muted small">Estimated from dialogue (LLM). Use for coaching, not legal attribution.</p>
+        <table class="mini">
+          <tr>
+            <th>Speaker</th>
+            <th>Share</th>
+          </tr>
+          <tr>
+            <td>Agent</td>
+            <td>{{ c.analysis.talkTime.agentPercent }}%</td>
+          </tr>
+          <tr>
+            <td>Customer</td>
+            <td>{{ c.analysis.talkTime.customerPercent }}%</td>
+          </tr>
+        </table>
+        <div class="bars">
+          <div class="bar agent" [style.width.%]="c.analysis.talkTime.agentPercent"></div>
+          <div class="bar cust" [style.width.%]="c.analysis.talkTime.customerPercent"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card block">
+      <h2>Agent sentiment & performance scoring</h2>
+      <p class="muted small">Each dimension scored 1–10.</p>
+      <div class="dims">
+        @for (d of agentDims; track d.key) {
+          <div class="dim">
+            <div class="dim-head">
+              <span>{{ d.label }}</span>
+              <strong>{{ c.analysis.agentScores[d.key] }}</strong>
+            </div>
+            <div class="track">
+              <div class="fill" [style.width]="scoreBar(c.analysis.agentScores[d.key])"></div>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="grid two">
+      <div class="card block">
+        <h2>Business questionnaire coverage</h2>
+        <p class="muted small">
+          Predefined discovery / qualification / sales / objection questions. “Asked?” means the topic was addressed in substance.
+        </p>
+        <table class="qtable">
+          <thead>
+            <tr>
+              <th>Topic</th>
+              <th>Asked?</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (q of c.analysis.questionnaire; track q.id) {
+              <tr>
+                <td>{{ q.topic }}</td>
+                <td>
+                  @if (q.asked) {
+                    <span class="ok">✅ Yes</span>
+                  } @else {
+                    <span class="no">❌ No</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="card block">
+        <h2>Top keywords discussed</h2>
+        <p class="muted small">Frequent themes from the transcript.</p>
+        <div class="kw-grid">
+          @for (k of c.analysis.keywords; track k.label) {
+            <div class="kw">
+              <span class="ico">{{ k.icon }}</span>
+              <strong>{{ k.label }}</strong>
+              <span class="muted">×{{ k.count }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="grid two">
+      <div class="card block">
+        <h2>Follow-up actions</h2>
+        <ul>
+          @for (a of c.analysis.actionItems; track $index) {
+            <li>{{ a }}</li>
+          }
+        </ul>
+      </div>
+      <div class="card block">
+        <h2>Alerts & coaching</h2>
+        @if (c.analysis.alerts.length) {
+          <h3 class="h3">Alerts</h3>
+          <ul class="alert">
+            @for (x of c.analysis.alerts; track $index) {
+              <li>{{ x }}</li>
+            }
+          </ul>
+        }
+        <h3 class="h3">Coaching suggestions</h3>
+        <ul>
+          @for (x of c.analysis.coachingSuggestions; track $index) {
+            <li>{{ x }}</li>
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="grid two">
+      <div class="card block">
+        <h2>Positive observations</h2>
+        <ul class="good">
+          @for (x of c.analysis.positiveObservations; track $index) {
+            <li>{{ x }}</li>
+          }
+        </ul>
+      </div>
+      <div class="card block">
+        <h2>Negative observations</h2>
+        <ul class="bad">
+          @for (x of c.analysis.negativeObservations; track $index) {
+            <li>{{ x }}</li>
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="card block">
+      <h2>Evidence quotes</h2>
+      <div class="quotes">
+        @for (e of c.analysis.evidenceQuotes; track $index) {
+          <blockquote>
+            <p>“{{ e.quote }}”</p>
+            <footer class="muted">{{ e.context }}</footer>
+          </blockquote>
+        }
+      </div>
+    </section>
+
+    <section class="card block" *ngIf="c.analysis?.conversationQualityNotes">
+      <h2>Conversation quality</h2>
+      <p>{{ c.analysis.conversationQualityNotes }}</p>
+    </section>
+  }
+</div>
+
+@if (err) {
+  <p class="err page">{{ err }}</p>
+}

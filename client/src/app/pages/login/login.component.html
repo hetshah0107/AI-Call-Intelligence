@@ -1,0 +1,34 @@
+<div class="auth-page">
+  <div class="auth-card card-elevated">
+    <h1>Welcome back</h1>
+    <p class="lede">Sign in to view your call intelligence dashboard.</p>
+
+    <form (ngSubmit)="submit()" class="form">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" [(ngModel)]="email" required />
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        [(ngModel)]="password"
+        required
+      />
+
+      @if (err) {
+        <p class="err">{{ err }}</p>
+      }
+
+      <button type="submit" class="btn primary full" [disabled]="busy || !email || !password">
+        {{ busy ? 'Signing in…' : 'Sign in' }}
+      </button>
+    </form>
+
+    <p class="footer">
+      No account?
+      <a routerLink="/register">Create one</a>
+    </p>
+  </div>
+</div>

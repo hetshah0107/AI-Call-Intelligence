@@ -1,0 +1,43 @@
+<div class="page-wide compare-page">
+  <a routerLink="/dashboard" class="link-back">← Dashboard</a>
+
+  <header class="page-intro">
+    <h1>Multi-call comparison</h1>
+    <p class="muted lede">Compare agent scores and outcomes side by side (prototype).</p>
+  </header>
+
+  @if (err) {
+    <p class="err">{{ err }}</p>
+  }
+
+  @if (calls.length) {
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Call</th>
+            <th>Agent</th>
+            <th>Sentiment</th>
+            <th>Score</th>
+            <th>Listening</th>
+            <th>Discovery (asked / 15)</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of calls; track c._id) {
+            <tr>
+              <td>{{ c.originalName }}</td>
+              <td>{{ c.agentName }}</td>
+              <td>{{ c.analysis?.sentiment }}</td>
+              <td>{{ c.analysis?.overallCallScore }}</td>
+              <td>{{ c.analysis?.agentScores?.['listeningAbility'] }}</td>
+              <td>{{ askedCount(c) }} / 15</td>
+              <td><a [routerLink]="['/calls', c._id]">Open</a></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

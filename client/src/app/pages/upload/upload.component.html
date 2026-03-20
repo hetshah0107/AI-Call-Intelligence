@@ -1,0 +1,42 @@
+<div class="page-narrow upload-page">
+  <a routerLink="/dashboard" class="link-back">← Dashboard</a>
+
+  <header class="page-intro">
+    <h1>Upload call recording</h1>
+    <p class="muted lede">
+      Supported: common audio formats (mp3, wav, m4a, webm). Max ~25MB (Whisper API limit).
+    </p>
+  </header>
+
+  <div class="card form-card card-elevated">
+    <div class="field">
+      <label for="agentName">Agent name</label>
+      <input
+        id="agentName"
+        name="agentName"
+        type="text"
+        [(ngModel)]="agentName"
+        placeholder="e.g. Sales Rep"
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="field">
+      <label for="audioFile">Audio file</label>
+      <div class="file-control">
+        <input id="audioFile" type="file" accept="audio/*" (change)="onFile($event)" />
+      </div>
+      @if (file) {
+        <p class="file-picked"><span class="dot"></span>{{ file.name }}</p>
+      }
+    </div>
+
+    @if (err) {
+      <p class="err">{{ err }}</p>
+    }
+
+    <button type="button" class="btn primary btn-submit" [disabled]="busy || !file" (click)="submit()">
+      {{ busy ? 'Uploading…' : 'Upload & analyze' }}
+    </button>
+  </div>
+</div>
