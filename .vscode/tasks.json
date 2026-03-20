@@ -9,6 +9,36 @@
 			"problemMatcher": [],
 			"label": "npm: build - client",
 			"detail": "ng build"
+		},
+		{
+			"label": "Git: Push origin main",
+			"type": "shell",
+			"command": "git push -u origin main",
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": true,
+				"panel": "shared",
+				"showReuseMessage": true
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Git: Status",
+			"type": "shell",
+			"command": "git status",
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"presentation": {
+				"reveal": "always",
+				"focus": true,
+				"panel": "shared"
+			},
+			"problemMatcher": []
 		}
 	]
 }

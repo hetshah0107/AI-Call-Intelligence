@@ -1,0 +1,14 @@
+{
+	"terminal.integrated.cwd": "${workspaceFolder}",
+	"terminal.integrated.defaultProfile.linux": "Bash (repo root)",
+	"terminal.integrated.profiles.linux": {
+		"Bash (repo root)": {
+			"path": "/bin/bash",
+			"args": ["-l"],
+			"cwd": "${workspaceFolder}",
+			"icon": "terminal-bash"
+		}
+	},
+	"git.autoRepositoryDetection": true,
+	"git.repositoryScanMaxDepth": 3
+}
