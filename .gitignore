@@ -7,6 +7,9 @@ server/.env
 .DS_Store
 client/.angular/
 
+# GitHub PAT for non-interactive push (create in editor; never commit)
+GITHUB_TOKEN.local
+
 # Local / accidental artifacts (leading # in pattern must be escaped)
 \#script#
 cursor-sandbox-apparmor.rpm

@@ -1,0 +1,10 @@
+# One-time push helper (no terminal needed)
+#
+# 1. In Cursor: New file → save as "GITHUB_TOKEN.local" in this project root
+#    (same folder as this template). That file is gitignored.
+# 2. Put ONE line only: your GitHub Personal Access Token (classic: "repo",
+#    or fine-grained: contents read/write for hetshah0107/AI-Call-Intelligence).
+#    Create a token: https://github.com/settings/tokens
+# 3. Save the file, then ask the AI to push. Delete GITHUB_TOKEN.local after.
+#
+# Do not put real tokens in this template file.
