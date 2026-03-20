@@ -95,6 +95,8 @@ curl -sS -o /dev/null -w "%{http_code}" https://api.openai.com/v1/models -H "Aut
 ```
 
 If `curl` itself fails, fix network or set `HTTPS_PROXY` / system proxy before retrying the call in the UI (or use **Retry processing**).
+
+Whisper uploads use an in-memory `File` body (not a streaming `ReadStream`) plus extra retries, which reduces **`read ECONNRESET`** drops on flaky links. Tune with `OPENAI_TIMEOUT_MS`, `OPENAI_MAX_RETRIES`, and `WHISPER_TRANSCRIBE_ATTEMPTS` in `server/.env` if needed.
 - Talk-time split is **LLM-estimated** unless you add true diarization later.
 
 ## API highlights
